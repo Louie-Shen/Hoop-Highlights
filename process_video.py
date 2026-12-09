@@ -1,5 +1,12 @@
+import json
 import subprocess
 from pathlib import Path
+
+with open("test-clip-list.json", "r", encoding="utf-8") as file:
+    params = json.load(file)
+
+#how to read our json? for loop?
+
 
 def create_clip(input_video_path, start_time, duration, output_video_path):
     if not Path(input_video_path).is_file():
@@ -23,3 +30,15 @@ def create_clip(input_video_path, start_time, duration, output_video_path):
     ]
 
     subprocess.run(command, check=True)
+
+def create_clips_from_json(json_path):
+    with open(json_path, "r") as file:
+        clip_requests = json.load(file)
+
+    for clip_request in clip_requests:
+        create_clip(
+            clip_request["input_video"],
+            clip_request["start_time"],
+            clip_request["duration"],
+            clip_request["output_video"]
+        )

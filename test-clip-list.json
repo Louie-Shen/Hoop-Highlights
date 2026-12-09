@@ -1,3 +1,21 @@
-{
-    
-}
+[
+    {
+        "input_video": "videos/test.MP4",
+        "start_time": 10,
+        "duration": 8,
+        "output_video": "videos/highlight1.mp4"
+    },
+    {
+        "input_video": "videos/test.MP4",
+        "start_time": 30,
+        "duration": 5,
+        "output_video": "videos/highlight2.mp4"
+    },
+    {
+        
+        "input_video": "videos/test.MP4",
+        "start_time": 50,
+        "duration": 10,
+        "output_video": "videos/highlight3.mp4"
+    }    
+]
